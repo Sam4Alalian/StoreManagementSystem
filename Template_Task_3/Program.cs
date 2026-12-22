@@ -203,23 +203,34 @@ internal class Program
     }
 
     static void AddProduct()
-    {
-        Console.WriteLine("TODO: Implementera AddProduct.");
-      
-        // TODO:
-        // Läs in produktkod.
-        // Gör produktkoden till stora bokstäver med .ToUpper().
-        // Kontrollera om koden redan finns i products — skriv felmeddelande om den gör det.
-        // Läs in namn.
-        // Läs in pris (använd InputHelpers.ReadDecimal).
-        // Läs in lagersaldo (använd InputHelpers.ReadInt).
-        // Skapa ett Product-objekt.
-        // Lägg till produkten i products-dictionaryn.
-        // Lägg till ett loggmeddelande i logMessages.
-
+    {   
+        Console.Write("Enter code: ");
+        string? code = Console.ReadLine();
+        if (!string.IsNullOrWhiteSpace(code))
+        {
+            code = code.Trim().ToUpper();
+            if (!products.ContainsKey(code))
+            {
+                string name = InputHelpers.ReadString("Enter name: ");
+                decimal price = InputHelpers.ReadDecimal("Enter price: ");
+                int stock = InputHelpers.ReadInt("Enter stock: ");
+                Product product = new Product(code, name, price, stock);
+                products.Add(product.Code, product);
+                logMessages.Add($"Product added: {product.Code} - {product.Name}");
+            }
+            else
+            {
+                Console.WriteLine("Product already exists!");
+                return;
+            }
+        }
+        else
+        {
+            Console.WriteLine("Please enter a valid code!");
+        }
         // Fråga:
         // Vad är nyckeln och vad är värdet i products?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        //The key is a string that we can find the product with and the value is Product that's associated with the key
     }
 
     static void ChangeStock()
