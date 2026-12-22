@@ -153,14 +153,16 @@ internal class Program
 
     static void SeedProducts()
     {
-        // Exempel på hur du lägger till en produkt i dictionaryn:
-        // products["KAFFE"] = new Product("KAFFE", "Kaffe", 15.00m, 50);
-        //
-        // TODO:
-        // Lägg till minst 10 produkter i products-dictionaryn.
-        // Välj egna koder, namn, priser och lagersaldon.
-
-
+        products.Add("KAF", new Product("KAF", "Kaffe", 15.00m, 50));
+        products.Add("TE", new Product("TE", "Te", 12.00m, 30));
+        products.Add("BUL", new Product("BUL", "Kanelbulle", 18.00m, 25));
+        products.Add("MCK", new Product("MCK", "Macka", 35.00m, 20));
+        products.Add("VTN", new Product("VTN", "Vatten", 15.00m, 40));
+        products.Add("JUI", new Product("JUI", "Juice", 25.00m, 30));
+        products.Add("CHO", new Product("CHO", "Choklad", 20.00m, 35));
+        products.Add("LSK", new Product("LSK", "Läsk", 22.00m, 45));
+        products.Add("KAK", new Product("KAK", "Kaka", 15.00m, 25));
+        products.Add("GLASS", new Product("GLASS", "Glass", 28.00m, 15));
     }
 
     static void PrintProducts()
