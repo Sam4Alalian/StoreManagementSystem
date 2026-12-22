@@ -176,10 +176,17 @@ internal class Program
         // Lagervärde för en produkt:
         // product.Price * product.Stock
 
+        decimal totalValue = 0;
+        foreach (Product product in products.Values)
+        {
+            totalValue += product.Price * product.Stock;
+            Console.WriteLine($"\t- Code: {product.Code} || Name: {product.Name} || Price: {product.Price} || Stock: {product.Stock}");
+        }
+        Console.WriteLine($"\t- Total value: {totalValue}");
 
         // Fråga:
         // Varför passar Dictionary bra för ett produktregister?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: We use dictionary because each product has it's unique code so it's easier to search in the list without needing to loop through the whole list");
     }
 
     static void FindProduct()
