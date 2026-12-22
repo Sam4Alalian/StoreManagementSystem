@@ -169,13 +169,6 @@ internal class Program
     {
         Console.WriteLine("=== Produkter ===");
 
-        // TODO:
-        // Loopa igenom dictionaryn products.
-        // Skriv ut varje produkt.
-        // Räkna även ut totalt lagervärde.
-        // Lagervärde för en produkt:
-        // product.Price * product.Stock
-
         decimal totalValue = 0;
         foreach (Product product in products.Values)
         {
@@ -186,26 +179,27 @@ internal class Program
 
         // Fråga:
         // Varför passar Dictionary bra för ett produktregister?
-        Console.WriteLine("Svar: We use dictionary because each product has it's unique code so it's easier to search in the list without needing to loop through the whole list");
+        //Svar: We use dictionary because each product has it's unique code so it's easier to search in the list without needing to loop through the whole list;
     }
 
     static void FindProduct()
     {
         Console.Write("Ange produktkod: ");
         
-
-        // TODO:
-        // Hämta produktens code
-        // Gör koden till stora bokstäver med .ToUpper()
-        // Slå upp produkten med TryGetValue
-        // Om produkten finns, skriv ut den.
-        // Om produkten saknas, skriv ett felmeddelande.
-
-        Console.WriteLine("TODO: Implementera FindProduct.");
+        string code = ReadLine.ToUpper();
+        bool success = products.TryGetValue(code, out Product? product);
+        if (success)
+        {
+            Console.WriteLine($"Found: {product}");
+        }
+        else
+        {
+            Console.WriteLine("Product not found!");
+        }
 
         // Fråga:
         // Varför är TryGetValue bättre än att skriva products[code] direkt?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        //TryGetValue is better because it sends true or false, while products[code] throws a key exception if it doesn't exist
     }
 
     static void AddProduct()
