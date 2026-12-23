@@ -5,7 +5,23 @@ public class Product
     public string Code { get; set; }
     public string Name { get; set; }
     public decimal Price { get; set; }
-    public int Stock { get; set; }
+    private int _stock;
+    public int Stock
+    {
+        get { return _stock; }
+
+        set
+        {
+            if (value >= 0 )
+            {
+                _stock = value;
+            }
+            else
+            {
+                throw new ArgumentOutOfRangeException(nameof(value));
+            }
+        }
+    }
 
     public Product(string code, string name, decimal price, int stock)
     {

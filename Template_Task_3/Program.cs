@@ -27,7 +27,7 @@ internal class Program
 
         bool running = true;
 
-       do
+        do
         {
             PrintMenu();
 
@@ -129,7 +129,7 @@ internal class Program
             Console.ReadKey();
             Console.Clear();
         }
-        while(running);
+        while (running);
     }
 
     static void PrintMenu()
@@ -185,7 +185,7 @@ internal class Program
     static void FindProduct()
     {
         Console.Write("Ange produktkod: ");
-        
+
         string code = ReadLine.ToUpper();
         bool success = products.TryGetValue(code, out Product? product);
         if (success)
@@ -203,7 +203,7 @@ internal class Program
     }
 
     static void AddProduct()
-    {   
+    {
         Console.Write("Enter code: ");
         string? code = Console.ReadLine();
         if (!string.IsNullOrWhiteSpace(code))
@@ -235,16 +235,35 @@ internal class Program
 
     static void ChangeStock()
     {
-        Console.WriteLine("TODO: Implementera ChangeStock.");
-        // TODO:
-        // Läs in produktkod.
-        // Slå upp produkten med TryGetValue.
-        // Läs in nytt lagersaldo från användaren.
-        // Validera
-        // Ändra produktens Stock. Validera även i product
-        // 
-        // Logga ändringen.
-
+        Console.Write("Enter code: ");
+        string? code = Console.ReadLine();
+        if (!string.IsNullOrWhiteSpace(code))
+        {
+            code = code.Trim().ToUpper();
+            
+            if (products.TryGetValue(code, out Product? product))
+            {
+                int stock = InputHelpers.ReadInt("Enter stock: ");
+                if (stock < 0)
+                {
+                    Console.WriteLine("Stock can not be negative!");
+                }
+                else
+                {
+                    product.Stock = stock;
+                    logMessages.Add($"Product stock update: {product.Code} - {product.Stock}");
+                }
+            }
+            else
+            {
+                Console.WriteLine("Product does not exist!");
+                return;
+            }
+        }
+        else
+        {
+            Console.WriteLine("Please enter a valid code!");
+        }
     }
 
     static decimal GetPriceBad(string code)
@@ -300,7 +319,7 @@ internal class Program
     static void AddCustomerToQueue()
     {
         Console.WriteLine("TODO: Implementera AddCustomerToQueue.");
-        
+
         // TODO:
         // Läs in kundens namn (använd InputHelpers.ReadString).
         // Skapa ett Customer-objekt med namnet.
@@ -316,7 +335,7 @@ internal class Program
     static void ServeNextCustomer()
     {
         Console.WriteLine("TODO: Implementera ServeNextCustomer.");
-        
+
         // TODO:
         // Kontrollera om customerQueue är tom — skriv meddelande om den är det.
         // Om den inte är tom:
@@ -602,7 +621,7 @@ internal class Program
             Console.WriteLine("Strängen är INTE välformad.");
         }
 
-        
+
     }
 
     static bool CheckParentheses(string text)
