@@ -56,7 +56,16 @@ internal class Program
 
                 case MenuConstants.GetBetterPrice:
                     Console.Write("Ange produktkod: ");
-                    GetPriceBetter(ReadLine.ToUpper());
+                    decimal price = GetPriceBetter(ReadLine.ToUpper());
+
+                    if (price == -1)
+                    {
+                        Console.WriteLine("Product not found!");
+                    }
+                    else
+                    {
+                        Console.WriteLine($"Price: {price} kr");
+                    }
                     break;
 
                 case MenuConstants.AddCustomerToQueue:
@@ -301,11 +310,24 @@ internal class Program
         // Jämför sedan de två metoderna — vad händer om du behöver lägga till
         // en femte produkt? Vilken metod är enklare att utöka?
 
-        // Fråga:
-        // Varför är Dictionary-lösningen bättre än många if/else-satser?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Dictionary<string, decimal> prices = new()
+        {
+            { "KAF", 15 },
+            { "TE", 12 },
+            { "BUL", 18 },
+            { "MCK", 35 }
+        };
+
+        if (prices.TryGetValue(code, out decimal price))
+        {
+            return price;
+        }
 
         return -1;
+
+        // Fråga:
+        // Varför är Dictionary-lösningen bättre än många if/else-satser?
+        //Because it's cleaner and easier to maintain, we can also add new products to it and do fast lookups using code
     }
 
     #endregion
