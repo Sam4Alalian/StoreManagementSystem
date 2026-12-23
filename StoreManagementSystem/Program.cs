@@ -340,18 +340,17 @@ internal class Program
 
     static void AddCustomerToQueue()
     {
-        Console.WriteLine("TODO: Implementera AddCustomerToQueue.");
+        string name = InputHelpers.ReadString("Enter name: ");
 
-        // TODO:
-        // Läs in kundens namn (använd InputHelpers.ReadString).
-        // Skapa ett Customer-objekt med namnet.
-        // Lägg kunden i customerQueue med Enqueue.
-        // Skriv ut att kunden lagts till och vilken plats i kön de har.
-        // Lägg till ett loggmeddelande i logMessages.
+        Customer customer = new Customer(name);
+        customerQueue.Enqueue(customer);
 
+        Console.WriteLine($"Customer position: {customerQueue.Count}");
+        logMessages.Add($"Customer added: {customer}");
+       
         // Fråga:
         // Vad betyder FIFO?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        // First in first out, the first item you add is the first item removed, unilike LIFO which is Last in first out
     }
 
     static void ServeNextCustomer()
